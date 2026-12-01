@@ -1,3 +1,23 @@
+# CSE220 Lab 4: Prefetching Championship
+
+Changes on top of upstream Scarab `2fab13a`. Only prefetcher code was added; no other Scarab component was changed.
+
+**Reproduce:** copy `lab4exp.json` into `scarab-infra/json/`, set the paths for your machine, and run `./sci --sim lab4exp`. It runs the `golden_cove` baseline and `lab4_final` on all 36 SPEC2017 rate workloads (top 3 simpoints).
+
+**Result vs golden_cove:** +6.7% mean IPC, +7.7% geomean. Prefetcher storage: 226,996 B (221.7 KiB, under the 256 KB limit).
+
+| File(s) in `src/prefetcher/` | What it is | Level | Storage |
+|---|---|---|---|
+| `pref_ipcp.*` | IPCP-style L1D prefetcher (constant-stride and complex-stride classes) | L1D | 22,609 B |
+| `pref_mstream.*` | Private copy of Scarab's stream prefetcher with its own distance | MLC | 1,019 B |
+| `pref_pythia.*` | Pythia-style reinforcement-learning prefetcher | MLC | 36,467 B |
+| `pref_tmp.*` | PC-localized temporal prefetcher (Triage-style, compressed entries) | MLC | 149,722 B |
+| `pref_bingo.*` | Bingo-style spatial footprint prefetcher | MLC | 16,944 B |
+| `pref_mab.*` | Discounted-UCB bandit that picks which MLC prefetchers run and how far ahead stream looks, every 50K instructions (reward = IPC) | control | 235 B |
+| `pref_spp.*`, `pref_berti.*` | SPP and Berti, tried during development and **not used** in the final configuration | - | - |
+
+Each prefetcher has `.c`/`.h`, `.param.def`/`.param.h` (options, all prefixed `pref_<name>_`) and `.stat.def`. They are registered in `pref_table.def`, `pref_common.c`, `src/param_files.def` and `src/stat_files.def`. The final options are the `lab4_final` params in `lab4exp.json`.
+
 # Scarab Quick Start Guide
 Install:
 1. Install exact PIN version ([PIN 3.15](https://www.intel.com/content/www/us/en/developer/articles/tool/pin-a-binary-instrumentation-tool-downloads.html))
