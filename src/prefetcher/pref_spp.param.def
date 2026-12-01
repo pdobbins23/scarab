@@ -1,0 +1,27 @@
+/* CSE220 Lab 4 Part B: SPP-style signature path prefetcher, trained at the MLC.
+   DEF_PARAM(  Option, Variable Name, Type, Function, Default Value, Const) */
+
+DEF_PARAM(debug_pref_spp         , DEBUG_PREF_SPP         , Flag , Flag , FALSE , )
+/* Signature table: one entry per recently touched 4KB page (fully associative, LRU) */
+DEF_PARAM(pref_spp_st_n          , PREF_SPP_ST_N          , uns  , uns  , 256   , )
+/* Pattern table: indexed by the 12-bit delta signature */
+DEF_PARAM(pref_spp_pt_n          , PREF_SPP_PT_N          , uns  , uns  , 1024  , )
+/* Lookahead: keep prefetching while path confidence (%) >= pf_thresh; fill the MLC when
+   the delta's confidence >= fill_thresh, else the LLC (if llc_on) */
+DEF_PARAM(pref_spp_pf_thresh     , PREF_SPP_PF_THRESH     , uns  , uns  , 25    , )
+DEF_PARAM(pref_spp_fill_thresh   , PREF_SPP_FILL_THRESH   , uns  , uns  , 90    , )
+DEF_PARAM(pref_spp_llc_on        , PREF_SPP_LLC_ON        , Flag , Flag , TRUE  , )
+DEF_PARAM(pref_spp_max_depth     , PREF_SPP_MAX_DEPTH     , uns  , uns  , 16    , )
+DEF_PARAM(pref_spp_max_issue     , PREF_SPP_MAX_ISSUE     , uns  , uns  , 16    , )
+/* Scale lookahead confidence by measured global accuracy */
+DEF_PARAM(pref_spp_alpha_on      , PREF_SPP_ALPHA_ON      , Flag , Flag , TRUE  , )
+/* Prefetch filter (direct-mapped): drops duplicates, tracks usefulness */
+DEF_PARAM(pref_spp_filter_n      , PREF_SPP_FILTER_N      , uns  , uns  , 1024  , )
+/* Global history register: carries a pattern across a 4KB page boundary */
+DEF_PARAM(pref_spp_ghr_on        , PREF_SPP_GHR_ON        , Flag , Flag , TRUE  , )
+/* Re-issue an LLC-only prefetch into the MLC when a later walk is confident enough */
+DEF_PARAM(pref_spp_upgrade_on    , PREF_SPP_UPGRADE_ON    , Flag , Flag , TRUE  , )
+/* Back-pressure: when the MLC prefetch queue holds >= bw_q entries (0 = off), only paths with
+   confidence >= bw_thresh are followed and nothing goes to the LLC */
+DEF_PARAM(pref_spp_bw_q          , PREF_SPP_BW_Q          , uns  , uns  , 0     , )
+DEF_PARAM(pref_spp_bw_thresh     , PREF_SPP_BW_THRESH     , uns  , uns  , 75    , )

@@ -1,0 +1,61 @@
+/* Copyright 2020 HPS/SAFARI Research Groups
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+/* CSE220 Lab 4 Part B: IPCP-style instruction-pointer classifying prefetcher.
+   DEF_PARAM(  Option, Variable Name, Type, Function, Default Value, Const) */
+
+DEF_PARAM(debug_pref_ipcp        , DEBUG_PREF_IPCP        , Flag , Flag , FALSE , )
+/* IP table: direct-mapped, indexed by a hash of the load PC */
+DEF_PARAM(pref_ipcp_ip_table_n   , PREF_IPCP_IP_TABLE_N   , uns  , uns  , 1024  , )
+/* Constant stride (CS): prefetch stride*1..l1_deg into the L1D and the next mlc_deg into the MLC */
+DEF_PARAM(pref_ipcp_cs_on        , PREF_IPCP_CS_ON        , Flag , Flag , TRUE  , )
+DEF_PARAM(pref_ipcp_cs_l1_deg    , PREF_IPCP_CS_L1_DEG    , uns  , uns  , 6     , )
+DEF_PARAM(pref_ipcp_cs_mlc_deg   , PREF_IPCP_CS_MLC_DEG   , uns  , uns  , 0     , )
+DEF_PARAM(pref_ipcp_cs_conf      , PREF_IPCP_CS_CONF      , uns  , uns  , 2     , )
+/* CS lookahead offset in strides: prefetch strides start+1 .. start+deg (0 = original) */
+DEF_PARAM(pref_ipcp_cs_start     , PREF_IPCP_CS_START     , uns  , uns  , 0     , )
+/* Complex stride (CPLX): delta-signature prediction table */
+DEF_PARAM(pref_ipcp_cplx_on      , PREF_IPCP_CPLX_ON      , Flag , Flag , TRUE  , )
+DEF_PARAM(pref_ipcp_dpt_n        , PREF_IPCP_DPT_N        , uns  , uns  , 512   , )
+DEF_PARAM(pref_ipcp_cplx_l1_deg  , PREF_IPCP_CPLX_L1_DEG  , uns  , uns  , 4     , )
+DEF_PARAM(pref_ipcp_cplx_mlc_deg , PREF_IPCP_CPLX_MLC_DEG , uns  , uns  , 0     , )
+/* Global stream (GS): dense 2KB regions; prefetch ahead in the region's sweep direction */
+DEF_PARAM(pref_ipcp_gs_on        , PREF_IPCP_GS_ON        , Flag , Flag , FALSE , )
+DEF_PARAM(pref_ipcp_region_n     , PREF_IPCP_REGION_N     , uns  , uns  , 64    , )
+DEF_PARAM(pref_ipcp_gs_dense     , PREF_IPCP_GS_DENSE     , uns  , uns  , 24    , )
+DEF_PARAM(pref_ipcp_gs_l1_deg    , PREF_IPCP_GS_L1_DEG    , uns  , uns  , 2     , )
+DEF_PARAM(pref_ipcp_gs_mlc_deg   , PREF_IPCP_GS_MLC_DEG   , uns  , uns  , 0     , )
+/* Next line (NL) on an unclassified L1D miss */
+DEF_PARAM(pref_ipcp_nl_on        , PREF_IPCP_NL_ON        , Flag , Flag , FALSE , )
+/* Recent-request filter: drops prefetches to lines requested recently */
+DEF_PARAM(pref_ipcp_rrf_n        , PREF_IPCP_RRF_N        , uns  , uns  , 256   , )
+/* Per-class accuracy throttle: every acc_epoch L1D prefetches of a class, its accuracy
+   (demand hits on its prefetched lines / issued) sets the degree: >= acc_hi full,
+   >= acc_lo half, else a single line (kept so accuracy can still be measured) */
+DEF_PARAM(pref_ipcp_throttle_on  , PREF_IPCP_THROTTLE_ON  , Flag , Flag , TRUE  , )
+/* classes the throttle applies to (bit per class: 1 CS, 2 CPLX, 4 GS, 8 NL). CS is left
+   alone: its useful-but-late prefetches are not credited, so its accuracy reads low */
+DEF_PARAM(pref_ipcp_throttle_mask, PREF_IPCP_THROTTLE_MASK, uns  , uns  , 14    , )
+DEF_PARAM(pref_ipcp_acc_epoch    , PREF_IPCP_ACC_EPOCH    , uns  , uns  , 256   , )
+DEF_PARAM(pref_ipcp_acc_hi       , PREF_IPCP_ACC_HI       , float, float, 0.60  , )
+DEF_PARAM(pref_ipcp_acc_lo       , PREF_IPCP_ACC_LO       , float, float, 0.35  , )
+/* largest |line delta| the CS/CPLX classes track: 63 = 7-bit fields; 2047 = 12-bit (+1.6 KB: stride, pf-stride, DPT delta) */
+DEF_PARAM(pref_ipcp_max_delta    , PREF_IPCP_MAX_DELTA    , uns  , uns  , 63    , )

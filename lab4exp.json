@@ -1,0 +1,61 @@
+{
+  "descriptor_type": "simulation",
+  "architecture": "golden_cove",
+  "experiment": "lab4exp",
+  "workload_manager": "manual",
+  "root_dir": "/home/apex",
+  "application_dir": "/home/apex/applications",
+  "scarab_path": "/home/apex/scarab",
+  "scarab_build": "opt",
+  "traces_dir": "/home/apex/traces",
+  "top_simpoint": true,
+  "simulations": [
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": null,
+      "cluster_id": null,
+      "simulation_type": "memtrace",
+      "warmup": null
+    },
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_fp_v2",
+      "workload": null,
+      "cluster_id": null,
+      "simulation_type": "memtrace",
+      "warmup": null
+    }
+  ],
+  "configurations": {
+    "golden_cove": {
+      "params": "",
+      "binary": "scarab_head",
+      "slurm_options": "",
+      "memory_overhead_mb": 0
+    },
+    "lab4_final": {
+      "params": "--pref_num_dcache_prefetchers 1 --pref_dcache_prefetchers TYPE_IPCP,DEST_DCACHE --pref_num_mlc_prefetchers 4 --pref_mlc_prefetchers TYPE_MSTREAM,DEST_MLC,TYPE_PYTHIA,DEST_MLC,TYPE_TMP,DEST_MLC,TYPE_BINGO,DEST_MLC --pref_mstream_length 16 --pref_tmp_min_dist 0 --pref_mab_on 1 --pref_tmp_sets 1920 --pref_bingo_filt_n 0 --pref_mab_bingo_on 1 --pref_bingo_bw_q 8 --pref_pythia_degree 2 --pref_mab_tmpdest_on 1 --pref_tmp_l1_first 1 --pref_tmp_recent_n 128 --pref_bingo_vote 50 --pref_tmp_compact 1",
+      "binary": "scarab_head",
+      "slurm_options": "",
+      "memory_overhead_mb": 0
+    }
+  },
+  "collect_stats": {
+    "configs": null
+  },
+  "visualize": {
+    "baseline": "golden_cove",
+    "configs": [
+      "golden_cove",
+      "lab4_final"
+    ],
+    "counters": [
+      "IPC"
+    ]
+  },
+  "mem": {
+    "collection_baseline": null,
+    "fallback_mb": 16384
+  }
+}

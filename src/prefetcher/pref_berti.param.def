@@ -1,0 +1,31 @@
+/* CSE220 Lab 4 Part B: Berti-style timely local-delta L1D prefetcher.
+   DEF_PARAM(  Option, Variable Name, Type, Function, Default Value, Const) */
+
+DEF_PARAM(debug_pref_berti     , DEBUG_PREF_BERTI     , Flag , Flag , FALSE , )
+/* history table: sets x ways of (IP tag, line, timestamp), FIFO per set */
+DEF_PARAM(pref_berti_hist_sets , PREF_BERTI_HIST_SETS , uns  , uns  , 8     , )
+DEF_PARAM(pref_berti_hist_ways , PREF_BERTI_HIST_WAYS , uns  , uns  , 16    , )
+/* table of deltas: IP entries (fully associative, FIFO) */
+DEF_PARAM(pref_berti_delta_ips , PREF_BERTI_DELTA_IPS , uns  , uns  , 16    , )
+/* timely deltas collected per training search */
+DEF_PARAM(pref_berti_max_found , PREF_BERTI_MAX_FOUND , uns  , uns  , 8     , )
+/* searches per coverage evaluation, and coverage thresholds (counts out of that) */
+DEF_PARAM(pref_berti_eval_n    , PREF_BERTI_EVAL_N    , uns  , uns  , 16    , )
+DEF_PARAM(pref_berti_l1_thresh , PREF_BERTI_L1_THRESH , uns  , uns  , 10    , )
+DEF_PARAM(pref_berti_l2_thresh , PREF_BERTI_L2_THRESH , uns  , uns  , 6     , )
+/* in-flight miss table (shadow of the L1D MSHRs) used to measure fetch latency */
+DEF_PARAM(pref_berti_inflight_n, PREF_BERTI_INFLIGHT_N, uns  , uns  , 16    , )
+/* latency assumed before any sample / for prefetch hits: EWMA of measured latencies */
+DEF_PARAM(pref_berti_init_lat  , PREF_BERTI_INIT_LAT  , uns  , uns  , 150   , )
+/* largest |delta| in lines (13-bit signed field) */
+DEF_PARAM(pref_berti_max_delta , PREF_BERTI_MAX_DELTA , uns  , uns  , 4095  , )
+/* maximum prefetches per trigger */
+DEF_PARAM(pref_berti_degree    , PREF_BERTI_DEGREE    , uns  , uns  , 12    , )
+/* also trigger predictions on plain demand hits (Berti proper: misses + prefetch hits only) */
+DEF_PARAM(pref_berti_on_hit    , PREF_BERTI_ON_HIT    , Flag , Flag , FALSE , )
+/* send L2-confidence deltas to the MLC (otherwise dropped) */
+DEF_PARAM(pref_berti_l2_on     , PREF_BERTI_L2_ON     , Flag , Flag , TRUE  , )
+/* when the L1D prefetch queue holds >= this many entries, demote L1 deltas to the MLC (0 = off) */
+DEF_PARAM(pref_berti_l1_q_demote, PREF_BERTI_L1_Q_DEMOTE, uns, uns  , 0     , )
+/* recently-requested filter entries */
+DEF_PARAM(pref_berti_rrf_n     , PREF_BERTI_RRF_N     , uns  , uns  , 256   , )

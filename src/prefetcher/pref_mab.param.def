@@ -1,0 +1,27 @@
+/* CSE220 Lab 4 Part B: bandit controller for the MLC prefetchers (pref_mab.c) */
+/* DEF_PARAM( Name, Variable, Type, Function, Default, Const ) */
+/* enable the bandit (needs TYPE_MSTREAM at the MLC; SPP/tmp are gated if present) */
+DEF_PARAM(pref_mab_on       , PREF_MAB_ON       , Flag  , Flag  , FALSE , )
+/* epoch length in retired instructions */
+DEF_PARAM(pref_mab_epoch    , PREF_MAB_EPOCH    , uns   , uns   , 50000 , )
+/* DUCB discount factor and exploration weight (scaled by mean reward) */
+DEF_PARAM(pref_mab_gamma    , PREF_MAB_GAMMA    , float , float , 0.99  , )
+DEF_PARAM(pref_mab_c        , PREF_MAB_C        , float , float , 0.05  , )
+/* bit i enables arm i (see mab_arms in pref_mab.c) */
+DEF_PARAM(pref_mab_arm_mask , PREF_MAB_ARM_MASK , uns   , uns   , 255   , )
+/* >= 0: always use that arm (for validating arms) */
+DEF_PARAM(pref_mab_fixed    , PREF_MAB_FIXED    , int   , int   , -1    , )
+/* second bandit over the L1D IPCP aggressiveness (arms in mab_l1_arms) */
+DEF_PARAM(pref_mab_l1_on       , PREF_MAB_L1_ON       , Flag , Flag , FALSE , )
+DEF_PARAM(pref_mab_l1_arm_mask , PREF_MAB_L1_ARM_MASK , uns  , uns  , 31    , )
+DEF_PARAM(pref_mab_l1_fixed    , PREF_MAB_L1_FIXED    , int  , int  , -1    , )
+DEF_PARAM(pref_mab_bingo_on    , PREF_MAB_BINGO_ON    , Flag , Flag , FALSE , )
+/* 2-arm bandit over the temporal prefetcher's fill level: MLC (0) / L1D (1) */
+DEF_PARAM(pref_mab_tmpdest_on , PREF_MAB_TMPDEST_ON , Flag , Flag , FALSE , )
+/* DRAM utilization meter window (cycles) and core cycles per line x3 (DDR4-2400 x1ch @3.2GHz = 32/3) */
+DEF_PARAM(pref_dram_win     , PREF_DRAM_WIN     , uns , uns , 2000 , )
+DEF_PARAM(pref_dram_line_x3 , PREF_DRAM_LINE_X3 , uns , uns , 32   , )
+/* reward = epoch IPC / running mean (EMA weight 1/N; 0 = raw IPC) */
+DEF_PARAM(pref_mab_norm     , PREF_MAB_NORM     , uns  , uns  , 0     , )
+/* re-pick only one bandit per epoch, round-robin */
+DEF_PARAM(pref_mab_rot      , PREF_MAB_ROT      , Flag , Flag , FALSE , )

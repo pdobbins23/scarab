@@ -1,0 +1,12 @@
+/* CSE220 Lab 4 Part B: MLC stream prefetcher parameters.
+   DEF_PARAM(  Option, Variable Name, Type, Function, Default Value, Const) */
+
+/* how far ahead of the demand stream the prefetcher may run (lines) */
+DEF_PARAM(pref_mstream_length    , PREF_MSTREAM_LENGTH    , uns  , uns  , 32    , )
+/* prefetches issued per stream hit */
+DEF_PARAM(pref_mstream_prefetch_n, PREF_MSTREAM_PREFETCH_N, uns  , uns  , 4     , )
+/* accesses inside a training window before a stream is confirmed */
+DEF_PARAM(pref_mstream_train_num , PREF_MSTREAM_TRAIN_NUM , uns  , uns  , 4     , )
+/* 0: fixed; 1: distance from accuracy (5..128 lines);
+   2: FDP: distance+degree from accuracy, lateness and pollution */
+DEF_PARAM(pref_mstream_throttle  , PREF_MSTREAM_THROTTLE  , uns  , uns  , 0     , )

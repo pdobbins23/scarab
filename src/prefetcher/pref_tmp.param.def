@@ -1,0 +1,28 @@
+/* CSE220 Lab 4 Part B: temporal (address-correlating) MLC prefetcher.
+   DEF_PARAM(  Option, Variable Name, Type, Function, Default Value, Const) */
+
+/* PC training table entries (direct-mapped) */
+DEF_PARAM(pref_tmp_train_n   , PREF_TMP_TRAIN_N   , uns  , uns  , 256   , )
+/* correlation table: sets x ways (16K entries, about 100KB with partial tags) */
+DEF_PARAM(pref_tmp_sets      , PREF_TMP_SETS      , uns  , uns  , 1024  , )
+DEF_PARAM(pref_tmp_ways      , PREF_TMP_WAYS      , uns  , uns  , 16    , )
+/* successors chained per trigger */
+DEF_PARAM(pref_tmp_degree    , PREF_TMP_DEGREE    , uns  , uns  , 4     , )
+/* skip pairs within this many lines (left to the stream/stride prefetchers); 0 = keep all */
+DEF_PARAM(pref_tmp_min_dist  , PREF_TMP_MIN_DIST  , uns  , uns  , 4     , )
+/* also trigger on demand hits to prefetched lines (keeps chains running) */
+DEF_PARAM(pref_tmp_pref_hit  , PREF_TMP_PREF_HIT  , Flag , Flag , TRUE  , )
+/* recently-issued filter entries */
+DEF_PARAM(pref_tmp_recent_n  , PREF_TMP_RECENT_N  , uns  , uns  , 64    , )
+/* Back-pressure: when the MLC prefetch queue holds >= bw_q entries (0 = off), chain at most bw_degree */
+DEF_PARAM(pref_tmp_bw_q      , PREF_TMP_BW_Q      , uns  , uns  , 0     , )
+DEF_PARAM(pref_tmp_bw_degree , PREF_TMP_BW_DEGREE , uns  , uns  , 1     , )
+/* Compact entries (Triage-style): PREF_TMP_TAG_BITS-bit trigger tag, successor = 16 low bits + LUT index.
+   Entry = tag + log2(lut_n) + 16 + LRU rank + valid + conf; e.g. 10+6+16+5+1+1 = 39 bits. */
+DEF_PARAM(pref_tmp_compact   , PREF_TMP_COMPACT   , Flag , Flag , FALSE , )
+DEF_PARAM(pref_tmp_tag_bits  , PREF_TMP_TAG_BITS  , uns  , uns  , 10    , )
+DEF_PARAM(pref_tmp_lut_n     , PREF_TMP_LUT_N     , uns  , uns  , 64    , )
+/* first K successors per trigger are filled into the L1D instead of p->dest (0 = off) */
+DEF_PARAM(pref_tmp_l1_first  , PREF_TMP_L1_FIRST  , uns  , uns  , 0     , )
+/* if nonzero: cap degree to bw_degree when DRAM utilization >= this % */
+DEF_PARAM(pref_tmp_bw_dram   , PREF_TMP_BW_DRAM   , uns  , uns  , 0     , )

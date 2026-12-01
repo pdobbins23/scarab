@@ -1,0 +1,33 @@
+/* CSE220 Lab 4 Part B: Pythia-style RL MLC prefetcher (Bera et al., MICRO 2021).
+   DEF_PARAM(  Option, Variable Name, Type, Function, Default Value, Const) */
+
+/* QVStore rows per feature (hashed) */
+DEF_PARAM(pref_pythia_rows      , PREF_PYTHIA_ROWS      , uns  , uns  , 256   , )
+/* evaluation queue entries */
+DEF_PARAM(pref_pythia_eq_n      , PREF_PYTHIA_EQ_N      , uns  , uns  , 256   , )
+/* page trackers */
+DEF_PARAM(pref_pythia_pages     , PREF_PYTHIA_PAGES     , uns  , uns  , 64    , )
+/* SARSA learning rate / discount / exploration */
+DEF_PARAM(pref_pythia_alpha     , PREF_PYTHIA_ALPHA     , float, float, 0.0065, )
+DEF_PARAM(pref_pythia_gamma     , PREF_PYTHIA_GAMMA     , float, float, 0.556 , )
+DEF_PARAM(pref_pythia_epsilon   , PREF_PYTHIA_EPSILON   , float, float, 0.002 , )
+/* rewards (paper defaults): accurate-timely, accurate-late, cross-page, inaccurate (low/high bw), no-prefetch (low/high bw) */
+DEF_PARAM(pref_pythia_r_at      , PREF_PYTHIA_R_AT      , float, float, 20    , )
+DEF_PARAM(pref_pythia_r_al      , PREF_PYTHIA_R_AL      , float, float, 12    , )
+DEF_PARAM(pref_pythia_r_cl      , PREF_PYTHIA_R_CL      , float, float, -12   , )
+DEF_PARAM(pref_pythia_r_in_lo   , PREF_PYTHIA_R_IN_LO   , float, float, -8    , )
+DEF_PARAM(pref_pythia_r_in_hi   , PREF_PYTHIA_R_IN_HI   , float, float, -14   , )
+DEF_PARAM(pref_pythia_r_np_lo   , PREF_PYTHIA_R_NP_LO   , float, float, -4    , )
+DEF_PARAM(pref_pythia_r_np_hi   , PREF_PYTHIA_R_NP_HI   , float, float, -2    , )
+/* high-bandwidth signal: MLC prefetch queue occupancy at or above this */
+DEF_PARAM(pref_pythia_bw_q      , PREF_PYTHIA_BW_Q      , uns  , uns  , 32    , )
+/* obey the bandit's SPP switch (Pythia takes SPP's slot in the arms) */
+DEF_PARAM(pref_pythia_mab_gate  , PREF_PYTHIA_MAB_GATE  , Flag , Flag , TRUE  , )
+/* extra prefetch degree: also issue k x the chosen offset, k = 2..degree (1 = paper) */
+DEF_PARAM(pref_pythia_degree    , PREF_PYTHIA_DEGREE    , uns  , uns  , 1     , )
+/* L1D-trained instance (enabled by listing TYPE_PYTHIA in --pref_dcache_prefetchers) */
+DEF_PARAM(pref_pythia_dc_rows   , PREF_PYTHIA_DC_ROWS   , uns  , uns  , 64    , )
+DEF_PARAM(pref_pythia_dc_bw_q   , PREF_PYTHIA_DC_BW_Q   , uns  , uns  , 16    , )
+DEF_PARAM(pref_pythia_dc_degree , PREF_PYTHIA_DC_DEGREE , uns  , uns  , 1     , )
+/* if nonzero: 'high bandwidth' = DRAM utilization >= this % (replaces the queue proxy) */
+DEF_PARAM(pref_pythia_bw_dram   , PREF_PYTHIA_BW_DRAM   , uns  , uns  , 0     , )

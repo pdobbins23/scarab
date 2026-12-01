@@ -37,4 +37,11 @@
 #include "prefetcher/l2l1pref.stat.def" 
 #include "power/power.stat.def"
 #include "prefetcher/pref.stat.def"
+#include "prefetcher/pref_ipcp.stat.def"
+#include "prefetcher/pref_spp.stat.def"
+#include "prefetcher/pref_tmp.stat.def"
+#include "prefetcher/pref_mab.stat.def"
+#include "prefetcher/pref_berti.stat.def"
+#include "prefetcher/pref_pythia.stat.def"
+#include "prefetcher/pref_bingo.stat.def"
 

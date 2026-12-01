@@ -1,0 +1,23 @@
+/* CSE220 Lab 4 Part B: Bingo-style spatial footprint MLC prefetcher (HPCA 2019).
+   DEF_PARAM(  Option, Variable Name, Type, Function, Default Value, Const) */
+DEF_PARAM(pref_bingo_region_lines, PREF_BINGO_REGION_LINES, uns , uns , 32   , )
+DEF_PARAM(pref_bingo_at_n        , PREF_BINGO_AT_N        , uns , uns , 64   , )
+DEF_PARAM(pref_bingo_pht_sets    , PREF_BINGO_PHT_SETS    , uns , uns , 128  , )
+DEF_PARAM(pref_bingo_pht_ways    , PREF_BINGO_PHT_WAYS    , uns , uns , 16   , )
+/* short-event vote threshold, percent of matching entries */
+DEF_PARAM(pref_bingo_vote        , PREF_BINGO_VOTE        , uns , uns , 20   , )
+/* stop issuing when the MLC prefetch queue holds this many requests */
+DEF_PARAM(pref_bingo_bw_q        , PREF_BINGO_BW_Q        , uns , uns , 48   , )
+/* obey the bandit's SPP/Pythia switch */
+DEF_PARAM(pref_bingo_mab_gate    , PREF_BINGO_MAB_GATE    , Flag, Flag, FALSE, )
+/* accuracy throttle: filter entries (0 = off), epoch length in predictions, min accuracy % to issue */
+DEF_PARAM(pref_bingo_filt_n      , PREF_BINGO_FILT_N      , uns , uns , 1024 , )
+DEF_PARAM(pref_bingo_epoch       , PREF_BINGO_EPOCH       , uns , uns , 512  , )
+DEF_PARAM(pref_bingo_acc_lo      , PREF_BINGO_ACC_LO      , uns , uns , 40   , )
+/* max lines issued per trigger (0 = whole footprint) */
+DEF_PARAM(pref_bingo_max_deg     , PREF_BINGO_MAX_DEG     , uns , uns , 0    , )
+/* if nonzero: suppress Bingo prefetches while DRAM utilization >= this % */
+DEF_PARAM(pref_bingo_bw_dram , PREF_BINGO_BW_DRAM , uns  , uns  , 0     , )
+/* set dueling between always-on and never-on leader regions (1/N each; 0 = off), PSEL bias */
+DEF_PARAM(pref_bingo_duel     , PREF_BINGO_DUEL     , uns  , uns  , 0     , )
+DEF_PARAM(pref_bingo_duel_bias, PREF_BINGO_DUEL_BIAS, int  , int  , 0     , )
